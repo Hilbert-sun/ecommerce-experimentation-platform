@@ -1,0 +1,60 @@
+project:
+  name: "Personalized Coupon Experimentation & Growth Analytics Platform"
+  random_seed: 20260817
+  currency_label: "monetary units"
+
+data:
+  kaggle_handle: "mkechinov/ecommerce-behavior-data-from-multi-category-store"
+  source_file: "2019-Oct.csv"
+  sample_hash_modulus: 1000
+  sample_hash_threshold: 120
+  target_event_count: 5000000
+  session_gap_minutes: 30
+  timezone: "UTC"
+
+periods:
+  pre_start: "2019-10-01 00:00:00"
+  experiment_start: "2019-10-22 00:00:00"
+  experiment_end: "2019-11-01 00:00:00"
+
+experiment:
+  treatment_share: 0.50
+  alpha: 0.05
+  power: 0.80
+  relative_mde: 0.05
+  alternative: "two-sided"
+  aa_iterations: 200
+  bootstrap_iterations: 500
+  bootstrap_batch_size: 10
+  guardrails:
+    net_rpu_relative_floor: -0.05
+    net_aov_relative_floor: -0.05
+
+scenarios:
+  personalized_coupon:
+    relative_conversion_lift: 0.08
+    incremental_order_value_multiplier: 0.95
+    incremental_coupon_rate: 0.10
+    existing_buyer_coupon_rate: 0.00
+    segment_multipliers:
+      new: 1.45
+      existing_low_value: 1.20
+      existing_medium_value: 0.85
+      existing_high_value: 0.55
+  aggressive_discount:
+    relative_conversion_lift: 0.20
+    incremental_order_value_multiplier: 0.80
+    incremental_coupon_rate: 0.25
+    existing_buyer_coupon_rate: 0.20
+    segment_multipliers:
+      new: 1.20
+      existing_low_value: 1.10
+      existing_medium_value: 0.90
+      existing_high_value: 0.70
+
+spark:
+  master: "local[2]"
+  driver_memory: "2g"
+  executor_memory: "2g"
+  shuffle_partitions: 64
+  output_partitions: 16

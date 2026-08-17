@@ -1,0 +1,7 @@
+{
+  "control_users": 81749,
+  "treatment_users": 82109,
+  "chi_square": 0.7909287309743802,
+  "p_value": 0.37381944533294187,
+  "status": "PASS"
+}

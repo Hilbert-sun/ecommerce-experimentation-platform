@@ -1,0 +1,12 @@
+{
+  "baseline_cvr": 0.09403874086098939,
+  "target_cvr": 0.09874067790403886,
+  "relative_mde": 0.05,
+  "alpha": 0.05,
+  "power": 0.8,
+  "required_control_users": 61835,
+  "required_treatment_users": 61835,
+  "required_total_users": 123670,
+  "actual_total_users": 163858,
+  "sample_adequacy": "PASS"
+}

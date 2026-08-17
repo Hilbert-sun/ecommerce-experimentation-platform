@@ -1,0 +1,3 @@
+scenario,decision,rationale
+aggressive_discount,DO NOT LAUNCH,Net revenue per user deteriorated despite the CVR result.
+personalized_coupon,LIMITED ROLLOUT,"Point estimates pass, but uncertainty does not rule out material guardrail harm."

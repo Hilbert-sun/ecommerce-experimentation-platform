@@ -1,0 +1,29 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Raw and generated data are reproducible and intentionally excluded.
+data/raw/*
+data/processed/*
+data/dashboard/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/dashboard/.gitkeep
+!data/dashboard/*.csv
+!data/dashboard/*.json
+
+# Local Spark and notebook state.
+.sparkStaging/
+metastore_db/
+derby.log
+.ipynb_checkpoints/
+
+# Generated reports and dashboard exports.
+reports/generated/*
+!reports/generated/.gitkeep
