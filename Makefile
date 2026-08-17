@@ -2,7 +2,7 @@ PYTHON := .venv/bin/python
 JAVA_HOME ?= /opt/homebrew/opt/openjdk@17
 export JAVA_HOME
 
-.PHONY: install download etl analysis sql dashboard test lint all
+.PHONY: install download etl analysis sql report dashboard test lint all
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
@@ -19,6 +19,9 @@ analysis:
 
 sql:
 	$(PYTHON) scripts/run_sql_checks.py
+
+report:
+	$(PYTHON) scripts/build_full_report.py
 
 dashboard:
 	.venv/bin/streamlit run dashboard/app.py

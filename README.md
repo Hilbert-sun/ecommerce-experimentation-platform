@@ -55,7 +55,9 @@ segment analysis points to new users (CVR +15.89%, net RPU +12.72%) as the best 
 CUPED reduces net-revenue variance by 20.43% in this scenario. Monitoring also flags the
 28 October cart-rate drop (z = -15.22) for instrumentation or operational investigation.
 
-See [`reports/experiment_report.md`](reports/experiment_report.md) for the full interpretation.
+See the polished [`complete Word report`](reports/Ecommerce_Experimentation_Full_Report.docx),
+the matching [`PDF report`](reports/Ecommerce_Experimentation_Full_Report.pdf), or
+[`reports/experiment_report.md`](reports/experiment_report.md) for the generated concise summary.
 
 ![Streamlit experiment decision dashboard](docs/dashboard_preview.png)
 
@@ -179,6 +181,8 @@ After a successful run:
 - `data/processed/simulated_experiments.parquet` — user-level scenario outcomes
 - `data/dashboard/` — compact CSV/JSON dashboard contracts
 - `reports/experiment_report.md` — measured results and recommendations
+- `reports/Ecommerce_Experimentation_Full_Report.docx` — polished complete analysis report
+- `reports/Ecommerce_Experimentation_Full_Report.pdf` — matching fixed-layout report
 - `docs/resume_bullets.md` — truthful, quantified resume bullets
 - `docs/interview_guide.md` — concise experiment-methodology talking points
 
