@@ -8,12 +8,12 @@ import numpy as np
 import pandas as pd
 
 METRIC_LABELS = {
-    "cvr": "Conversion rate",
-    "cart_rate": "Add-to-cart rate",
-    "gross_rpu": "Gross revenue per user",
-    "net_rpu": "Net revenue per user",
-    "gross_aov": "Gross average order-proxy value",
-    "net_aov": "Net average order-proxy value",
+    "cvr": "CVR",
+    "cart_rate": "Cart Rate",
+    "gross_rpu": "Gross RPU",
+    "net_rpu": "Net RPU",
+    "gross_aov": "Gross AOV",
+    "net_aov": "Net AOV",
     "orders_per_user": "Order proxies per user",
     "discount_per_user": "Discount cost per user",
     "avg_session_duration_seconds": "Average session duration (seconds)",
@@ -110,6 +110,55 @@ def decision_status(
             "Point estimates pass, but uncertainty does not rule out material guardrail harm.",
         )
     return "ROLLOUT", "Primary and guardrail evidence supports a monitored launch."
+
+
+def interactive_decision_status(
+    cvr_p_value: float,
+    cvr_absolute_uplift: float,
+    net_rpu_relative_uplift: float,
+    net_aov_relative_uplift: float,
+    net_rpu_control: float,
+    net_rpu_ci_low: float,
+    net_rpu_ci_high: float,
+    net_aov_control: float,
+    net_aov_ci_low: float,
+    net_aov_ci_high: float,
+    net_rpu_relative_floor: float,
+    net_aov_relative_floor: float,
+    alpha: float,
+    quality_pass: bool,
+) -> tuple[str, str]:
+    """Evaluate the dashboard's user-configurable launch contract.
+
+    A hard failure requires either a broken experiment, an unreliable primary
+    effect, a point estimate below a business tolerance, or a confidence
+    interval wholly below a tolerance. A launch requires both guardrail lower
+    bounds to clear their tolerances; otherwise the decision is a limited
+    rollout with continued holdout measurement.
+    """
+    if not quality_pass:
+        return "DO NOT LAUNCH", "Experiment quality checks do not support a decision."
+    if cvr_p_value >= alpha or cvr_absolute_uplift <= 0:
+        return "DO NOT LAUNCH", "CVR did not show a reliable positive effect."
+
+    rpu_margin = net_rpu_control * net_rpu_relative_floor
+    aov_margin = net_aov_control * net_aov_relative_floor
+    if net_rpu_ci_high < rpu_margin or net_aov_ci_high < aov_margin:
+        return (
+            "DO NOT LAUNCH",
+            "At least one guardrail confidence interval is wholly below its tolerance.",
+        )
+    if (
+        net_rpu_relative_uplift < net_rpu_relative_floor
+        or net_aov_relative_uplift < net_aov_relative_floor
+    ):
+        return "DO NOT LAUNCH", "A guardrail point estimate breaches its tolerance."
+    if net_rpu_ci_low >= rpu_margin and net_aov_ci_low >= aov_margin:
+        return "LAUNCH", "CVR and both guardrails support a monitored launch."
+    return (
+        "LIMITED ROLLOUT",
+        "Point estimates pass, but uncertainty does not rule out material guardrail harm.",
+    )
 
 
 def ensure_numeric(frame: pd.DataFrame, columns: Iterable[str]) -> pd.DataFrame:

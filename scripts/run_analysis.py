@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import duckdb
 import numpy as np
 import pandas as pd
 
@@ -51,6 +52,53 @@ def clean_json_values(payload: dict[str, Any]) -> dict[str, Any]:
 def extract_metric_uplift(uplifts: pd.DataFrame, metric: str, field: str) -> float:
     row = uplifts.loc[uplifts["metric"].eq(metric)]
     return float(row.iloc[0][field])
+
+
+def build_daily_arm_metrics(
+    events_dir: Path,
+    assignments: pd.DataFrame,
+    experiment_start: str,
+    experiment_end: str,
+) -> pd.DataFrame:
+    """Build observed arm-level daily health metrics without inventing effect timing."""
+    events_glob = str((events_dir / "**" / "*.parquet").as_posix()).replace("'", "''")
+    assignment_frame = assignments[["user_id", "arm"]].drop_duplicates("user_id")
+    connection = duckdb.connect()
+    connection.register("assignments", assignment_frame)
+    query = f"""
+        WITH user_day AS (
+            SELECT
+                CAST(e.event_date AS DATE) AS event_date,
+                e.user_id,
+                a.arm,
+                MAX(CASE WHEN e.event_type = 'view' THEN 1 ELSE 0 END) AS exposed,
+                MAX(CASE WHEN e.event_type = 'cart' THEN 1 ELSE 0 END) AS carted,
+                MAX(CASE WHEN e.event_type = 'purchase' THEN 1 ELSE 0 END) AS purchased,
+                SUM(CASE WHEN e.event_type = 'purchase' THEN e.price ELSE 0 END) AS gross_revenue
+            FROM read_parquet('{events_glob}', hive_partitioning = true) AS e
+            INNER JOIN assignments AS a USING (user_id)
+            WHERE e.event_time >= TIMESTAMP '{experiment_start}'
+              AND e.event_time < TIMESTAMP '{experiment_end}'
+            GROUP BY 1, 2, 3
+        )
+        SELECT
+            event_date,
+            arm,
+            COUNT(*) AS users,
+            SUM(purchased) AS purchasing_users,
+            SUM(carted) AS cart_users,
+            SUM(gross_revenue) AS gross_revenue,
+            SUM(purchased) / COUNT(*) AS cvr,
+            SUM(carted) / COUNT(*) AS cart_rate,
+            SUM(gross_revenue) / COUNT(*) AS gross_rpu
+        FROM user_day
+        WHERE exposed = 1
+        GROUP BY 1, 2
+        ORDER BY event_date, arm
+    """
+    result = connection.execute(query).fetch_df()
+    connection.close()
+    return result
 
 
 def generate_report(
@@ -298,6 +346,12 @@ def main() -> None:
     decisions = pd.DataFrame(decision_rows)
 
     daily = pd.read_parquet(processed_dir / "daily_metrics")
+    daily_arm = build_daily_arm_metrics(
+        processed_dir / "events",
+        diagnostic_frame[["user_id", "arm"]],
+        config["periods"]["experiment_start"],
+        config["periods"]["experiment_end"],
+    )
     monitoring = build_monitoring_table(daily)
 
     summaries.to_csv(dashboard_dir / "metric_summary.csv", index=False)
@@ -308,6 +362,7 @@ def main() -> None:
     decisions.to_csv(dashboard_dir / "decisions.csv", index=False)
     balance.to_csv(dashboard_dir / "covariate_balance.csv", index=False)
     daily.to_csv(dashboard_dir / "daily_metrics.csv", index=False)
+    daily_arm.to_csv(dashboard_dir / "daily_arm_metrics.csv", index=False)
     monitoring.to_csv(dashboard_dir / "monitoring.csv", index=False)
     write_json(dashboard_dir / "power_analysis.json", clean_json_values(power))
     write_json(dashboard_dir / "srm.json", clean_json_values(srm))

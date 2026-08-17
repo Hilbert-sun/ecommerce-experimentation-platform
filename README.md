@@ -30,20 +30,21 @@ The analysis compares two scenarios:
 | Secondary | Gross RPU | Gross purchase revenue / exposed users |
 | Secondary | Add-to-cart rate | Users with a cart event / exposed users |
 | Guardrail | Net RPU | (Gross revenue − simulated coupon cost) / exposed users |
-| Guardrail | Net order-proxy value | Net revenue / purchase-session order proxies |
+| Guardrail | Net AOV | Net revenue / purchase-session order proxies |
 | Guardrail | Discount cost per user | Simulated coupon cost / exposed users |
 
 The launch rule requires a statistically reliable positive CVR effect and tests net RPU and
-net order-proxy value against a -5% non-inferiority floor. Point estimates that pass while a
+Net AOV against a -5% non-inferiority floor. Point estimates that pass while a
 bootstrap interval still crosses a guardrail support only a limited rollout. A purchase session
-is clearly labelled as an **order proxy** because the source dataset has no `order_id`.
+is clearly labelled as an **order proxy** because the source dataset has no `order_id`; therefore,
+Gross AOV and Net AOV are purchase-session proxy metrics rather than accounting order metrics.
 
 ## Results at a glance
 
 These are realized outputs from the configured semi-synthetic run—not production experiment
 results.
 
-| Scenario | CVR relative uplift | Net RPU | Net order-proxy value | Decision |
+| Scenario | CVR relative uplift | Net RPU | Net AOV | Decision |
 |---|---:|---:|---:|---|
 | Personalized coupon | +9.22% | +4.10% | -2.97% | Limited new-user rollout |
 | Aggressive discount | +21.40% | -14.38% | -26.25% | Do not launch |
@@ -60,6 +61,11 @@ the matching [`PDF report`](reports/Ecommerce_Experimentation_Full_Report.pdf), 
 [`reports/experiment_report.md`](reports/experiment_report.md) for the generated concise summary.
 
 ![Streamlit experiment decision dashboard](docs/dashboard_preview.png)
+
+The dashboard keeps five decision-focused views and provides interactive significance and
+commercial-tolerance controls. It also includes business-signal cards, generated segment
+insights, compact validity gates, Control-vs-Treatment daily operational monitoring, and a
+single anomaly investigation card.
 
 ## Architecture
 
