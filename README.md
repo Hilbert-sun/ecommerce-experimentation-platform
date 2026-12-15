@@ -232,3 +232,10 @@ The original V1 analysis is preserved. V2 reuses its cohort and tests false laun
 heterogeneity, coupon leakage, and a simulated five-arm design. No coupon was served.
 Run `make verify-v2` to review the saved outputs without raw data, or `make v2` after V1 ETL.
 
+
+## V3 · Purchase propensity
+
+[Time-based benchmark and reproduction](docs/v3.md) · [Results](reports/v3/)
+
+At fixed 20% capacity XGBoost captured 43.42% of test-week buyers. This predicts observed purchasing, not incremental response to a coupon.
+

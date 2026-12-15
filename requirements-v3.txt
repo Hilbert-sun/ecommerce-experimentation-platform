@@ -1,0 +1,12 @@
+# V3-only training and tests with existing V1 events. Python 3.11.
+numpy==2.4.6
+scipy==1.17.1
+pandas==2.3.3
+pyarrow==21.0.0
+duckdb==1.5.6
+scikit-learn==1.9.1
+torch==2.15.0
+xgboost==3.2.0
+lightgbm==4.7.0
+joblib==1.6.0
+pytest==9.2.0
