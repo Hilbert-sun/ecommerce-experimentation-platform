@@ -223,3 +223,12 @@ Suggested answers and project-specific examples are in
 
 Project code is released under the MIT License. Source data remains subject to the terms of its
 Kaggle publisher and is not included here.
+
+## V2 · Offline experiment audit
+
+[Methods, assumptions and reproduction](docs/v2.md) · [Aggregate evidence](reports/v2/)
+
+The original V1 analysis is preserved. V2 reuses its cohort and tests false launches,
+heterogeneity, coupon leakage, and a simulated five-arm design. No coupon was served.
+Run `make verify-v2` to review the saved outputs without raw data, or `make v2` after V1 ETL.
+

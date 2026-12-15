@@ -1,0 +1,43 @@
+{
+  "mode": "offline semi-synthetic",
+  "quality": {
+    "event_count": 5099262,
+    "user_count": 361797,
+    "product_count": 120525,
+    "min_event_time": "2019-10-01T00:00:08",
+    "max_event_time": "2019-10-31T23:59:51",
+    "view_count": 4902099,
+    "cart_count": 108002,
+    "purchase_count": 89161
+  },
+  "cohort_rows": 163858,
+  "new_excluded_early_amount_users": 8,
+  "cohort_fingerprint": "a21f567484dc767f319a53c7022f62932c8078aba52b5e930faf235a92094b47",
+  "v1_config": "4306d6db73c0e2ef91f7e64279e4965665461035d8c3584b90f3c50b8175f46b",
+  "v2_config": "00a61b0ea419921d5b05d3b3629a7d06a945caa65c1db157f4fa179ddade813e",
+  "python": "3.11.15",
+  "dependencies": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "statsmodels": "0.15.0",
+    "duckdb": "1.5.6",
+    "pyarrow": "21.0.0",
+    "PyYAML": "6.0.4"
+  },
+  "outputs": {
+    "baseline.csv": "daac9dd3aaaf03d1dbd5efbcbaa4dfda8ca60884846ef854e2c99fdf04f987ee",
+    "five_arms.csv": "477fe685c9f9ea1fea6662aa26a39c5018aa56384bd6f179a69db3b8ba9057b7",
+    "interaction.csv": "80728e4f3bcd0055de47a58cbc3b2757fd9e791951778d991b1fa2dbd16b4905",
+    "interaction_runs.csv": "29a0ce6e44c99047f15d6322afb8dbe2dab15c4b6aec25909f7ea61178ea3fb9",
+    "leakage.csv": "3b3de08114dac03a68250382e1ed0c7d84c38e1dc4b3c82d392a71a4010d0a7e",
+    "null_decisions.csv": "c6155ecc0f7fa950bd615535f62ef30b64bac7cd4b4f7ea6399ce32fb6bdbb13",
+    "null_runs.csv": "abf3460859bcec06701634739350f17beab4d148eef2fef15d16b89f7cf114e9",
+    "null_summary.csv": "692bd73b5f7ef77f0a9152cab93d53420ca08ee2dcc94fd11396600ec653a75b",
+    "power_plan.csv": "043af5234a0ab3456f6492cf82b7cd97be853144fc89b3fd8fb37706959eedfc",
+    "segment_runs.csv": "fc80c43c4a8dc53d0e23576fe62dd6ec36c62d0efdfc504351c6e60d4e468d00",
+    "segments.csv": "60dcf07bd7e03d2a9667a29967056615aa3cb90858e0181bbf072eeca46e8426",
+    "stress_grid.csv": "6fa4aa04d292cfeefb74111379cab07a4c162e29d22c51881b7f84571140d2bb",
+    "stress_summary.csv": "e60d0665a75c39f9a0942c3a0a8554e0654b0c2a6ce7b8c33ec74606e28c98a7"
+  }
+}

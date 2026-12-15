@@ -1,0 +1,33 @@
+# Offline V2 protocol. All money in original dataset units, never RMB.
+seed: 20261214
+null_runs: 1000
+interaction_runs: 200
+replications: 500
+# new / existing_low / existing_medium / existing_high (V1 revenue strata)
+profiles:
+  original: [1.45, 1.20, 0.85, 0.55]
+  equal_response: [1, 1, 1, 1]
+  reversed: [0.55, 0.85, 1.20, 1.45]
+  strong: [2, 1.5, 0.5, 0.2]
+leak_rates: [0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.08, 0.10, 0.20]
+# Scenario assumptions, not fitted effects. Claim & conditional use among eligible buyers.
+offer:
+  thresholds: [0, 100, 200]
+  amounts: [5, 10, 20]
+  claim_rates: [0.4, 0.7, 1.0]
+  use_rates: [0.3, 0.6, 1.0]
+  margins: [0.15, 0.30, 0.45]
+  accelerated_shares: [0, 0.25, 0.50]
+  base: [100, 10, 0.7, 0.6, 0.30, 0.25]
+second_stage:
+  amounts: [0, 5, 10, 20]
+  mde_money: [1, 2, 5, 10]
+  power: 0.80
+  family_alpha: 0.05
+  reserve_loss: 0.10
+  allocation_seed: 620241
+  # illustrative fold of 5/10/20 coupon sensitivity for previously nonbuying new visitors
+  incremental_if_used: [0, 0.015, 0.025, 0.032]
+  entry_price_cutoffs: [100, 300]
+  mean_cost_cap: 0.50
+  basket_floor: 100

@@ -33,3 +33,10 @@ test:
 	$(PYTHON) -m pytest -q
 
 all: etl analysis sql test
+
+.PHONY: v2 verify-v2
+v2:
+	PYTHONPATH=src $(PYTHON) scripts/run_v2.py
+
+verify-v2:
+	$(PYTHON) scripts/verify_v2.py
