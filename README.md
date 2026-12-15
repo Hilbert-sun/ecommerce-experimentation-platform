@@ -239,3 +239,12 @@ Run `make verify-v2` to review the saved outputs without raw data, or `make v2` 
 
 At fixed 20% capacity XGBoost captured 43.42% of test-week buyers. This predicts observed purchasing, not incremental response to a coupon.
 
+
+## V4 · Targeting and uplift
+
+[Protocol, data and reproduction](docs/v4.md) · [Aggregate results](reports/v4/)
+
+Compare a fixed-capacity response rule against five uplift estimators and random targeting.
+A selected causal forest beats random targeting on the Criteo benchmark; it does not
+establish an advantage over the response baseline. No live coupon was issued.
+

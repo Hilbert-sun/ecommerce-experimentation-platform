@@ -1,0 +1,144 @@
+{
+  "seed": 20261215,
+  "python": "3.11.15",
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.7.0",
+    "econml": "0.16.0",
+    "pyarrow": "21.0.0",
+    "pyyaml": "6.0.4"
+  },
+  "rees": {
+    "model": "X",
+    "columns": [
+      "pre_views",
+      "pre_carts",
+      "pre_sessions",
+      "pre_event_count",
+      "pre_purchase_events",
+      "pre_order_proxies",
+      "pre_revenue",
+      "days_since_last_pre_purchase"
+    ],
+    "splits": [
+      {
+        "split": "train",
+        "n": 65542,
+        "treated": 32843,
+        "control": 32699,
+        "rate_t": 0.10117833328258685,
+        "rate_c": 0.09376433530077373
+      },
+      {
+        "split": "validation",
+        "n": 32772,
+        "treated": 16422,
+        "control": 16350,
+        "rate_t": 0.10638168310802582,
+        "rate_c": 0.09559633027522936
+      },
+      {
+        "split": "test",
+        "n": 65544,
+        "treated": 32844,
+        "control": 32700,
+        "rate_t": 0.10409816100353185,
+        "rate_c": 0.09507645259938838
+      }
+    ],
+    "overlap": 4359,
+    "assigned_in_top": 6569
+  },
+  "hillstrom": {
+    "model": "DR",
+    "columns": [
+      "recency",
+      "history",
+      "mens",
+      "womens",
+      "newbie",
+      "zip_code_Rural",
+      "zip_code_Surburban",
+      "zip_code_Urban",
+      "channel_Multichannel",
+      "channel_Phone",
+      "channel_Web"
+    ],
+    "splits": [
+      {
+        "split": "train",
+        "n": 17044,
+        "treated": 8522,
+        "control": 8522,
+        "rate_t": 0.181764843933349,
+        "rate_c": 0.10748650551513729
+      },
+      {
+        "split": "validation",
+        "n": 8523,
+        "treated": 4262,
+        "control": 4261,
+        "rate_t": 0.18324730173627404,
+        "rate_c": 0.10373151842290543
+      },
+      {
+        "split": "test",
+        "n": 17046,
+        "treated": 8523,
+        "control": 8523,
+        "rate_t": 0.18350346122257422,
+        "rate_c": 0.10606593922327819
+      }
+    ],
+    "overlap": 1708,
+    "assigned_in_top": 1704
+  },
+  "criteo": {
+    "model": "Forest",
+    "columns": [
+      "f0",
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11"
+    ],
+    "splits": [
+      {
+        "split": "train",
+        "n": 300000,
+        "treated": 255110,
+        "control": 44890,
+        "rate_t": 0.04921014464348712,
+        "rate_c": 0.03668968589886389
+      },
+      {
+        "split": "validation",
+        "n": 200000,
+        "treated": 169883,
+        "control": 30117,
+        "rate_t": 0.04905140596763655,
+        "rate_c": 0.03858286017863665
+      },
+      {
+        "split": "test",
+        "n": 1000000,
+        "treated": 849956,
+        "control": 150044,
+        "rate_t": 0.04886017629147862,
+        "rate_c": 0.0376956092879422
+      }
+    ],
+    "overlap": 185935,
+    "assigned_in_top": 171386
+  }
+}
