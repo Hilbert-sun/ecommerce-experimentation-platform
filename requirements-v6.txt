@@ -1,0 +1,2 @@
+# Reuse the V5 environment (CPU, Python 3.11).
+-r requirements-v5.txt

@@ -1,0 +1,32 @@
+{
+  "mode": "semi-synthetic; no live campaign",
+  "v5_gain_reproduced": 14.435099927485965,
+  "n_development": 98314,
+  "n_test": 65544,
+  "python": "3.11.15",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "pyarrow": "21.0.0",
+    "torch": "2.15.0",
+    "scikit-learn": "1.6.1"
+  },
+  "config_sha256": "7657b10f4d4b1c1a35e67f5849acc03fdf3f44e4555c98a4ce6349a7f30cc720",
+  "main_solver": {
+    "objective": 4744.951131020075,
+    "lp_bound": 4744.951131020075,
+    "mip_gap": 0.0,
+    "shadow": 0.02528862286979432,
+    "robust_floor": 2556.3278918606343
+  },
+  "files": {
+    "allocation.csv": "f2a0563c51b8877cb46d7ef5510d90645782264a69c8e9eef74d6b0de73262dd",
+    "budget_grid.csv": "a22f97243ded6699e16406d9afc6f608bc3fe9d38db06de1ef576f97ce2e64d0",
+    "mail_costs.csv": "c8da7cbba4616febb11d88c5468b08134b8dd03874690d44cb75a0856ccbf034",
+    "primary.csv": "b3c4cf10772be3f32c358676923ae98a4553ad339a8472c460c87ed90015515e",
+    "repetitions.csv": "27ddf1663762dc3cfbe60f7e06900e76f9c916a4bb75ec4bdb3000f8a06d4ef7",
+    "sensitivity.csv": "8b984e233238bb5e0ada6a116898d2188cf26fbbb635b62f11b1071761fa2f94",
+    "simulation.csv": "80b9a99a07e8ff65497c1a82bd9cda046cb17c6263cf3a30000b95263db11b00"
+  }
+}

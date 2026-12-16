@@ -255,3 +255,13 @@ establish an advantage over the response baseline. No live coupon was issued.
 
 A three-seed DragonNet ensemble did not establish a gain over V4's causal forest at the original 20% quota. A follow-up on a disjoint Criteo sample found an advantage for visits at 10% capacity. There is no evidence here of realized coupon profit.
 
+
+## V6 · Coupon allocation with a hard reservation cap
+
+[Methods and reproduction](docs/v6.md) · [Aggregate results](reports/v6/)
+
+Allocate no coupon or one 5/10/20-unit coupon per visitor. A mixed-integer solution
+maximizes a scenario objective under contact and face-value ceilings. A maximin
+variant tests exposure to alternative assumptions. This is an offline simulation,
+not evidence of realized incremental profit.
+
