@@ -248,3 +248,10 @@ Compare a fixed-capacity response rule against five uplift estimators and random
 A selected causal forest beats random targeting on the Criteo benchmark; it does not
 establish an advantage over the response baseline. No live coupon was issued.
 
+
+## V5 · Deep uplift
+
+[Methods and reproduction](docs/v5.md) · [Aggregate evidence](reports/v5/)
+
+A three-seed DragonNet ensemble did not establish a gain over V4's causal forest at the original 20% quota. A follow-up on a disjoint Criteo sample found an advantage for visits at 10% capacity. There is no evidence here of realized coupon profit.
+

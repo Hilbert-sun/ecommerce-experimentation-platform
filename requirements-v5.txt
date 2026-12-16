@@ -1,0 +1,4 @@
+# Python 3.11 CPU environment, separate from V3.
+-r requirements-v4.txt
+torch==2.15.0
+

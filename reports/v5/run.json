@@ -1,0 +1,126 @@
+{
+  "python": "3.11.15",
+  "versions": {
+    "torch": "2.15.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.7.0",
+    "econml": "0.16.0",
+    "scipy": "1.15.3",
+    "pyarrow": "21.0.0"
+  },
+  "rees": {
+    "selected": "DragonNet_TR",
+    "v4": "X",
+    "sizes": {
+      "validation": {
+        "n": 32772,
+        "treated": 16422,
+        "base": 0.09559633027522936,
+        "active": 0.10638168310802582
+      },
+      "test": {
+        "n": 65544,
+        "treated": 32844,
+        "base": 0.09507645259938838,
+        "active": 0.10409816100353185
+      }
+    },
+    "features": [
+      "pre_views",
+      "pre_carts",
+      "pre_sessions",
+      "pre_event_count",
+      "pre_purchase_events",
+      "pre_order_proxies",
+      "pre_revenue",
+      "days_since_last_pre_purchase"
+    ],
+    "partition_hashes": [
+      "3fd0a0fbb160a8da358e70a93d8d9295217061888e0b680e9250bf90ccacc972",
+      "eb7348832b5a16ea87360c3257da13b0d0e2bebb2912ee9507145420125caec6",
+      "69c902099f50ab504994f1b90b18c1accf3df178ba1d950a75af5083b05cd2f2"
+    ]
+  },
+  "hillstrom": {
+    "selected": "TARNet",
+    "v4": "DR",
+    "sizes": {
+      "validation": {
+        "n": 8523,
+        "treated": 4262,
+        "base": 0.10373151842290543,
+        "active": 0.18324730173627404
+      },
+      "test": {
+        "n": 17046,
+        "treated": 8523,
+        "base": 0.10606593922327819,
+        "active": 0.18350346122257422
+      }
+    },
+    "features": [
+      "recency",
+      "history",
+      "mens",
+      "womens",
+      "newbie",
+      "zip_code_Rural",
+      "zip_code_Surburban",
+      "zip_code_Urban",
+      "channel_Multichannel",
+      "channel_Phone",
+      "channel_Web"
+    ],
+    "partition_hashes": [
+      "2e8d04fa53e03f7be30b49ea7db5c2a88589aca7644077dc850bafd6abad1d4a",
+      "5559d0422b73e9a9f5d9cd48ff0079b271afbbc54870e3eb89e4f03627df93c1",
+      "1a87074e6896784be50243a6f5ee1b81b3d0fbfd0b581bca471d7d9bdd4a7176"
+    ]
+  },
+  "criteo": {
+    "selected": "DragonNet",
+    "v4": "Forest",
+    "sizes": {
+      "validation": {
+        "n": 200000,
+        "treated": 169883,
+        "base": 0.03858286017863665,
+        "active": 0.04905140596763655
+      },
+      "test": {
+        "n": 1000000,
+        "treated": 849956,
+        "base": 0.0376956092879422,
+        "active": 0.04886017629147862
+      },
+      "fresh": {
+        "n": 1000000,
+        "treated": 850174,
+        "base": 0.038304433142445235,
+        "active": 0.04826188521408559
+      }
+    },
+    "features": [
+      "f0",
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11"
+    ],
+    "partition_hashes": [
+      "1b3191e57dc110f58b4cc91a2aeea3dbc3b3f99e93cf099b4f120345d5d74e60",
+      "4030cfd15635539be9a070158db3ab8722f4dd32625add8ba4cc773ee767eab5",
+      "8e0d3b8e649ddd2e537c0e50f47f749048c901529e7609fb33e3bf89da06ced3",
+      "3b1bd07e9abf9e1599da1bfc3068f8408b00cfa5797fc24d0b6a5fee1fe65975"
+    ]
+  }
+}
